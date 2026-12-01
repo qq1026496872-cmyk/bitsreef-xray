@@ -3,6 +3,7 @@
 # Protocol is chosen by terrain via PROTOCOL:
 #   ss            bare metal / VPS with public ports (simple, direct)
 #   vless-ws      PaaS with only a web entry (VLESS+WS, behind the platform TLS)
+#   vless-xhttp   PaaS whose ingress breaks WebSocket (VLESS+XHTTP over H2/H1.1, no WS upgrade)
 #   vless-reality direct scenarios needing strong camouflage (REALITY)
 set -e
 
@@ -40,6 +41,15 @@ EOF
     echo "fleet: starting xray vless-ws on 0.0.0.0:${PORT} path ${WS_PATH}"
     exec /app/xray run -c /app/config.json
     ;;
+  vless-xhttp)
+    : "${UUID:?UUID env var is required for vless-xhttp}"
+    sed -e "s|__PORT__|${PORT}|g" \
+        -e "s|__UUID__|${UUID}|g" \
+        -e "s|__WS_PATH__|${WS_PATH}|g" \
+        /app/xray-vless-xhttp.json.template > /app/config.json
+    echo "fleet: starting xray vless-xhttp on 0.0.0.0:${PORT} path ${WS_PATH}"
+    exec /app/xray run -c /app/config.json
+    ;;
   vless-reality)
     : "${UUID:?UUID env var is required for vless-reality}"
     : "${PRIVATE_KEY:?PRIVATE_KEY env var is required for vless-reality}"
@@ -57,7 +67,7 @@ EOF
     exec /app/xray run -c /app/config.json
     ;;
   *)
-    echo "fleet: unknown PROTOCOL '${PROTOCOL}' (want ss | vless-ws | vless-reality)" >&2
+    echo "fleet: unknown PROTOCOL '${PROTOCOL}' (want ss | vless-ws | vless-xhttp | vless-reality)" >&2
     exit 2
     ;;
 esac

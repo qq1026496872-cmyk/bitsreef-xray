@@ -21,6 +21,7 @@ RUN curl -fsSL -o /tmp/ss.tar.xz "https://github.com/shadowsocks/shadowsocks-rus
  && rm -rf /tmp/ssserver /tmp/ss.tar.xz
 COPY entrypoint.sh /app/entrypoint.sh
 COPY xray-vless-ws.json.template /app/xray-vless-ws.json.template
+COPY xray-vless-xhttp.json.template /app/xray-vless-xhttp.json.template
 COPY xray-vless-reality.json.template /app/xray-vless-reality.json.template
 RUN chmod +x /app/entrypoint.sh
 ENTRYPOINT ["/app/entrypoint.sh"]
