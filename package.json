@@ -1,0 +1,9 @@
+{
+  "name": "fleet-node",
+  "version": "1.0.0",
+  "description": "Fleet Node.js adapter: VLESS+WS for PaaS with only a web entry",
+  "main": "app.js",
+  "scripts": { "start": "node app.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
